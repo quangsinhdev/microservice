@@ -1,0 +1,20 @@
+syntax = "proto3";
+package order;
+
+option java_multiple_files = true;
+option java_package = "com.microservice.proto.order";
+option java_outer_classname = "OrderProto";
+
+service OrderService {
+  rpc GetOrderById (OrderRequest) returns (OrderResponse);
+}
+
+message OrderRequest {
+  int32 id = 1;
+}
+
+message OrderResponse {
+  int32 id = 1;
+  string description = 2;
+  int32 userId = 3;
+}
